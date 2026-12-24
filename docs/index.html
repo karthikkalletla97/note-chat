@@ -816,6 +816,58 @@
         box-shadow: 0 0 25px rgba(102, 217, 239, 0.4);
       }
 
+      .panel {
+        background: var(--monokai-dark);
+        border: 2px solid var(--monokai-cyan);
+        padding: 1.5rem;
+        border-radius: 6px;
+        margin-bottom: 2rem;
+      }
+
+      .panel-orange {
+        border-color: var(--monokai-orange);
+      }
+
+      .panel h4,
+      .block-title {
+        color: var(--monokai-cyan);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        letter-spacing: 0.5px;
+      }
+
+      .panel-orange h4 {
+        color: var(--monokai-orange);
+      }
+
+      .panel p {
+        margin-bottom: 0.8rem;
+        font-size: 0.95rem;
+        line-height: 1.8;
+      }
+
+      .panel p:last-child {
+        margin-bottom: 0;
+      }
+
+      .panel strong {
+        color: var(--monokai-green);
+      }
+
+      .small-note {
+        color: var(--monokai-fg);
+        font-size: 0.9rem;
+        margin: -1rem 0 2rem;
+      }
+
+      .project-header-yellow {
+        border-bottom-color: var(--monokai-yellow);
+      }
+
+      .project-header-yellow h3 {
+        color: var(--monokai-yellow);
+      }
+
       /* Footer */
       footer {
         background: var(--monokai-dark);
@@ -867,20 +919,20 @@
         <div class="role">> Full-Stack & AI Engineer</div>
         <p class="subtitle">
           Software engineer with 4+ years building production full-stack
-          systems, now focused on making AI reliable in production.
-          Backend-first across NestJS, Java/Spring Boot, and Kubernetes/AKS,
-          with Angular/React on the front end — plus LLM/RAG systems with the
-          Claude API.
+          systems, now focused on making AI reliable in production. Backend
+          first across Python, NestJS, Java/Spring Boot and Kubernetes/AKS, with
+          Angular/React on the front end, plus LLM agents with the Claude API,
+          LangGraph and MCP.
         </p>
 
         <div class="transition-note">
           <strong>🚀 What I do:</strong> I own client-facing production systems
-          end to end — from on-site client requirements through design,
-          deployment, and keeping them reliable under deadline pressure. I bring
-          the same rigor to AI: my note-chat project combines a Claude-powered
-          RAG pipeline with production reliability patterns (circuit breaker,
-          retry), an evaluation harness, and cost/latency observability. Open to
-          Full-Stack, AI/LLM, and Forward-Deployed Engineer roles.
+          end to end, from on-site client requirements through design,
+          deployment and support. I bring the same care to AI: in Note Chat,
+          three agents answer questions and prepare CRM changes, nothing is
+          saved until a person approves it, and evals check the search, the
+          agents and the answers. Open to Full-Stack, AI/LLM, and
+          Forward-Deployed Engineer roles.
         </div>
 
         <div class="cta-buttons">
@@ -912,7 +964,7 @@
               <p>
                 I'm a software engineer with
                 <span class="highlight">4+ years</span> building and running
-                production full-stack systems — backend-first, with a focus on
+                production full-stack systems, backend first, with a focus on
                 <span class="highlight"
                   >reliability and pragmatic engineering</span
                 >.
@@ -920,28 +972,26 @@
               <p>
                 More recently I've focused on
                 <span class="highlight">AI systems and LLM deployment</span>. I
-                believe deploying AI reliably takes the same rigor as any
-                production system: circuit breakers, monitoring, caching, and
-                thoughtful error handling.
+                believe AI needs the same discipline as any production system:
+                tests, monitoring, clear limits on what it can change, and a
+                person who approves the changes that matter.
               </p>
               <p>
                 My tech stack spans
                 <span class="highlight"
-                  >TypeScript, NestJS, Java Spring Boot, Angular, PostgreSQL,
-                  Kubernetes, Azure, the Claude API, RAG, and distributed
-                  systems</span
+                  >Python, FastAPI, TypeScript, NestJS, Java Spring Boot,
+                  Angular, PostgreSQL, Kubernetes, Azure, the Claude API,
+                  LangGraph, MCP and RAG</span
                 >. I approach every problem by understanding constraints first,
                 then designing for reliability.
               </p>
 
               <div class="fun-fact">
                 <strong>🎮 Fun Fact:</strong> I'm obsessed with system design
-                problems—whether it's optimizing cache hit rates, designing
-                circuit breaker state machines, or routing API requests
-                intelligently to save costs. I love the puzzle of making systems
-                both reliable AND efficient. When I'm not coding, I'm thinking
-                about how distributed systems fail and how to design them to
-                recover gracefully.
+                problems. I love the puzzle of making systems both reliable and
+                efficient. When I'm not coding, I'm thinking about how
+                distributed systems fail and how to design them to recover
+                gracefully.
               </div>
             </div>
           </div>
@@ -958,561 +1008,272 @@
           <!-- note-chat -->
           <div class="project-card">
             <div class="project-header">
-              <h3>🤖 note-chat</h3>
+              <h3>🤖 Note Chat</h3>
               <p>
-                Claude-Powered RAG Assistant with Production Reliability
-                Patterns
+                Multi-agent CRM assistant that asks before it changes anything
               </p>
             </div>
             <div class="project-body">
               <div class="badges">
+                <span class="badge">Python</span>
+                <span class="badge">FastAPI</span>
+                <span class="badge">LangGraph</span>
                 <span class="badge">Claude API</span>
-                <span class="badge">RAG</span>
-                <span class="badge">LangChain / LangGraph</span>
-                <span class="badge">NestJS</span>
-                <span class="badge">PostgreSQL</span>
-                <span class="badge">Production Patterns</span>
+                <span class="badge">MCP</span>
+                <span class="badge">PostgreSQL + pgvector</span>
+                <span class="badge">Redis</span>
+                <span class="badge">LangSmith</span>
               </div>
-
               <p class="project-description">
-                A Claude-powered RAG assistant that answers natural-language
-                questions over CRM notes. It combines in-memory hybrid retrieval
-                with a LangChain/LangGraph pipeline and production reliability
-                patterns — circuit breaker, retry, multi-level caching, and
-                observability — built in from the start. (Portfolio project.)
+                Ask a question about your customers in plain English and get an
+                answer from the CRM notes. Ask for a change, such as moving a
+                deal or adding a task, and the agents prepare it and wait for
+                your approval. This is a portfolio project, rebuilt in Python
+                from an earlier NestJS version.
               </p>
-
-              <div
-                style="
-                  background: var(--monokai-dark);
-                  border: 2px solid var(--monokai-cyan);
-                  padding: 1.5rem;
-                  border-radius: 6px;
-                  margin-bottom: 2rem;
-                "
-              >
-                <h4
-                  style="
-                    color: var(--monokai-cyan);
-                    font-weight: 700;
-                    margin-bottom: 1rem;
-                    letter-spacing: 0.5px;
-                  "
-                >
-                  🏗️ ARCHITECTURE (LangGraph PIPELINE)
-                </h4>
-                <p
-                  style="
-                    color: var(--monokai-fg);
-                    margin-bottom: 1rem;
-                    line-height: 1.8;
-                    font-size: 0.95rem;
-                  "
-                >
-                  <strong style="color: var(--monokai-green)">Classify</strong>
-                  - Chain-of-thought complexity check routes simple vs. complex
-                  queries<br />
-                  <strong style="color: var(--monokai-green)">Retrieve</strong>
-                  - In-memory hybrid search: BM25 + Jaccard token overlap +
-                  metadata boosts, fused 50/30/20<br />
-                  <strong style="color: var(--monokai-green)">Select</strong> -
-                  Importance-weighted chunk selection within a 5K-token
-                  budget<br />
-                  <strong style="color: var(--monokai-green)">Generate</strong>
-                  - Pass selected chunks to Claude for evidence-based answers<br />
-                  <strong style="color: var(--monokai-green)"
-                    >Orchestration</strong
-                  >
-                  - LangChain/LangGraph state machine with conditional routing
-                  between steps
+              <div class="panel panel-cyan">
+                <h4>🏗️ HOW IT WORKS</h4>
+                <p>
+                  <strong>Planner</strong> works out what the question needs and
+                  which agent should run
+                </p>
+                <p>
+                  <strong>Retriever</strong> searches notes, contacts and tasks
+                  through Claude tool calling, with read-only tools
+                </p>
+                <p>
+                  <strong>Action agent</strong> prepares changes and cannot save
+                  them
+                </p>
+                <p>
+                  <strong>Approval</strong> shows each change to a person, and
+                  only an approved change is written to the database
                 </p>
               </div>
-
-              <h4
-                style="
-                  color: var(--monokai-cyan);
-                  font-weight: 700;
-                  margin-bottom: 1rem;
-                  letter-spacing: 0.5px;
-                "
-              >
-                ⚙️ PRODUCTION PATTERNS (6 CORE SYSTEMS)
-              </h4>
+              <h4 class="block-title">⚙️ WHAT'S INSIDE</h4>
               <div class="features-showcase">
                 <div class="feature-box">
-                  <h4>Circuit Breaker</h4>
+                  <h4>Hybrid Search</h4>
                   <p>
-                    CLOSED → OPEN → HALF_OPEN. Prevents cascading failures.
-                    Fails fast, recovers automatically after 60s timeout.
+                    Keyword search and embeddings on Postgres and pgvector are
+                    merged, then a reranker reads the question and note together
+                    to pick the best ones.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>Retry Logic</h4>
+                  <h4>MCP Server</h4>
                   <p>
-                    Exponential backoff (100ms → 200ms → 400ms). Handles
-                    transient failures gracefully. Max 3 retries.
+                    The same tools the agents use are available over MCP, so
+                    other AI apps can connect to them.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>Multi-Level Caching</h4>
+                  <h4>Guardrails</h4>
                   <p>
-                    Exact-match (hash) and near-duplicate extraction caches plus
-                    a response cache, so repeat or near-identical inputs skip
-                    redundant Claude calls.
+                    Every tool input is validated, each agent has a call limit,
+                    and changes wait for approval even if a note hides an
+                    instruction.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>Model Routing</h4>
+                  <h4>Evals</h4>
                   <p>
-                    Simple queries → Claude Haiku (cheap, fast). Complex → Opus
-                    (quality). Routed by query complexity to control cost.
+                    Separate checks for search, agent behavior and answer
+                    accuracy, including a Claude judge tested on answers with
+                    known verdicts.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>Observability</h4>
+                  <h4>Tracing</h4>
                   <p>
-                    Metrics endpoints tracking latency, cost-per-call, cache-hit
-                    rate, candidates retrieved, and context utilization.
+                    Every agent step and Claude call is visible in LangSmith,
+                    with emails, phone numbers and card numbers removed first.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>Context Management</h4>
+                  <h4>Caching and Limits</h4>
                   <p>
-                    Chunking (~500 tokens with ~50-token overlap) and
-                    importance-weighted selection (0.7 × relevance + 0.3 ×
-                    recency) within a 5K-token budget.
+                    Redis caches repeated searches and limits how many questions
+                    can be sent per minute.
                   </p>
                 </div>
               </div>
-
               <div class="metrics">
                 <div class="metrics-grid">
                   <div class="metric">
-                    <div class="metric-value">88%</div>
-                    <div class="metric-label">Accuracy (50-query eval set)</div>
+                    <div class="metric-value">87%</div>
+                    <div class="metric-label">
+                      Right notes found in the top 5, up from 71%
+                    </div>
                   </div>
                   <div class="metric">
-                    <div class="metric-value">50/30/20</div>
-                    <div class="metric-label">BM25 / Jaccard / Metadata</div>
+                    <div class="metric-value">32 of 33</div>
+                    <div class="metric-label">
+                      Agent test cases passed on the live model
+                    </div>
                   </div>
                   <div class="metric">
-                    <div class="metric-value">5K</div>
-                    <div class="metric-label">Token Context Budget</div>
+                    <div class="metric-value">6 of 6</div>
+                    <div class="metric-label">
+                      Prompt injection attempts blocked
+                    </div>
                   </div>
                 </div>
               </div>
-
-              <div
-                style="
-                  background: var(--monokai-dark);
-                  border: 2px solid var(--monokai-orange);
-                  padding: 1.5rem;
-                  border-radius: 6px;
-                  margin-bottom: 2rem;
-                "
-              >
-                <h4
-                  style="
-                    color: var(--monokai-orange);
-                    font-weight: 700;
-                    margin-bottom: 1rem;
-                    letter-spacing: 0.5px;
-                  "
-                >
-                  📚 DESIGN DECISIONS
-                </h4>
-                <p
-                  style="
-                    color: var(--monokai-fg);
-                    margin-bottom: 0.8rem;
-                    line-height: 1.8;
-                    font-size: 0.95rem;
-                  "
-                >
-                  <strong style="color: var(--monokai-green)"
-                    >Why hybrid lexical retrieval?</strong
-                  >
-                  An early TF-IDF approach scored relevant notes near zero on
-                  matching queries. Rebuilt as BM25 + Jaccard + metadata fusion,
-                  which fixed retrieval on the eval set.
+              <p class="small-note">
+                Measured on made up data: 500 contacts, 1,000 notes and 550
+                search questions.
+              </p>
+              <div class="panel panel-orange">
+                <h4>📚 DESIGN DECISIONS</h4>
+                <p>
+                  <strong>Why wait for approval?</strong> A customer note can
+                  contain text that looks like an instruction. A prompt asks the
+                  model to ignore it, but only the approval step makes sure
+                  nothing is saved without a person.
                 </p>
-                <p
-                  style="
-                    color: var(--monokai-fg);
-                    margin-bottom: 0.8rem;
-                    line-height: 1.8;
-                    font-size: 0.95rem;
-                  "
-                >
-                  <strong style="color: var(--monokai-green)"
-                    >Why Haiku + Opus?</strong
-                  >
-                  Route by query complexity — cheap/fast model for simple
-                  lookups, stronger model for complex reasoning — instead of
-                  paying for the big model on every call.
+                <p>
+                  <strong>Why hybrid search?</strong> Embeddings find notes that
+                  use different words. Keyword search finds exact names and
+                  numbers. Merging and reranking them found more of the right
+                  notes than either one alone.
                 </p>
-                <p
-                  style="
-                    color: var(--monokai-fg);
-                    margin-bottom: 0.8rem;
-                    line-height: 1.8;
-                    font-size: 0.95rem;
-                  "
-                >
-                  <strong style="color: var(--monokai-green)"
-                    >Why Circuit Breaker?</strong
-                  >
-                  The Claude API can fail. Fail fast, recover automatically,
-                  don't cascade failures.
+                <p>
+                  <strong>What did the evals change?</strong> Many notes use
+                  only a first name, so search mixed up customers. Indexing each
+                  note with the customer's full name and skipping common words
+                  raised the top 5 result from 71% to 87%.
                 </p>
-                <p
-                  style="
-                    color: var(--monokai-fg);
-                    line-height: 1.8;
-                    font-size: 0.95rem;
-                  "
-                >
-                  <strong style="color: var(--monokai-green)"
-                    >Next step:</strong
-                  >
-                  Dense embeddings + pgvector (and cross-encoder reranking) to
-                  add true semantic retrieval at scale.
+                <p>
+                  <strong>Why pgvector?</strong> The notes already live in
+                  Postgres, so a note and its embedding are saved together and
+                  there is no second database to run.
                 </p>
               </div>
-
               <div class="project-links">
                 <a
-                  href="https://github.com/karthikkalletla97/note-chat"
+                  href="https://github.com/karthikkalletla97/note-chat-v2"
                   target="_blank"
                   >📂 VIEW CODE</a
                 >
                 <a
-                  href="https://github.com/karthikkalletla97/note-chat/blob/main/docs/ARCHITECTURE.md"
+                  href="https://github.com/karthikkalletla97/note-chat-v2/blob/main/WALKTHROUGH.md"
                   target="_blank"
-                  >🏗️ ARCHITECTURE</a
+                  >🏗️ HOW IT WORKS</a
                 >
                 <a
-                  href="https://github.com/karthikkalletla97/note-chat/blob/main/docs/DESIGN_DECISIONS.md"
+                  href="https://github.com/karthikkalletla97/note-chat"
                   target="_blank"
-                  >💡 DECISIONS</a
+                  >🕰️ FIRST VERSION</a
                 >
               </div>
             </div>
           </div>
-
           <!-- Helm43 -->
           <div class="project-card">
-            <div
-              class="project-header"
-              style="
-                background: var(--monokai-dark);
-                border-bottom-color: var(--monokai-yellow);
-              "
-            >
-              <h3 style="color: var(--monokai-yellow)">
-                🏢 Helm43: Full-Stack Production Systems
-              </h3>
+            <div class="project-header project-header-yellow">
+              <h3>🏢 Helm43: Production Systems</h3>
               <p>
-                Backend, Frontend, Database, DevOps, Kubernetes for 500+ Field
-                Users
+                Backend services, integrations, data workflows and Kubernetes
               </p>
             </div>
             <div class="project-body">
               <div class="badges">
                 <span class="badge">NestJS</span>
-                <span class="badge">Spring Boot</span>
-                <span class="badge">Angular</span>
-                <span class="badge">PostgreSQL</span>
-                <span class="badge">Kubernetes</span>
-                <span class="badge">Azure AKS</span>
+                <span class="badge">TypeScript</span>
+                <span class="badge">SQL Server</span>
+                <span class="badge">Azure Data Factory</span>
+                <span class="badge">Kubernetes / AKS</span>
+                <span class="badge">Azure DevOps</span>
               </div>
-
               <p class="project-description">
-                Full-stack Software Engineer at Helm43 (Mar 2024 - Present)
-                contributing across backend development, frontend fixes, SQL
-                reporting, DevOps pipelines, and Kubernetes deployments.
-                Supporting multiple production applications serving 500+ field
-                users with high reliability requirements.
+                Software Engineer at Helm43 since March 2024. I own two client
+                programs end to end, from requirement sessions with the client
+                to production support.
               </p>
-
-              <h4
-                style="
-                  color: var(--monokai-cyan);
-                  font-weight: 700;
-                  margin-bottom: 1rem;
-                  letter-spacing: 0.5px;
-                "
-              >
-                💻 BACKEND DEVELOPMENT
-              </h4>
               <div class="features-showcase">
                 <div class="feature-box">
-                  <h4>NestJS Microservices</h4>
+                  <h4>Reporting Automation</h4>
                   <p>
-                    Built and enhanced microservices for dealer, personnel,
-                    mentor-apprentice, allocation, admin, and reporting systems.
-                    Controllers, services, DTOs, message patterns.
+                    Replaced a manual SQL and Excel process with 10 API feeds
+                    through Azure Data Factory, validated T-SQL procedures and a
+                    pipeline that builds the client's Excel report.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>Mentor-Apprentice Dashboard</h4>
+                  <h4>Multi Tenancy Library</h4>
                   <p>
-                    Designed APIs for personnel feed, relationship save/delete,
-                    network graphs, role-based permissions. Complex business
-                    rules for technician eligibility.
+                    Wrote a shared NestJS library that carries tenant context
+                    and database routing across the platform, and moved most of
+                    the services to it.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>HINO Honors Automation</h4>
+                  <h4>Data Integration</h4>
                   <p>
-                    Automated 2025-2026 HINO Honors program with rule execution,
-                    dashboard refresh, Excel staging, monthly report generation.
-                    Handles 5+ manager roles with complex qualification logic.
+                    Built a NestJS REST API that sends inventory and sales data
+                    from Azure Databricks to a forecasting platform, with
+                    retries and safe repeat requests.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>SQL Server & Reporting</h4>
+                  <h4>Mentor and Apprentice Dashboard</h4>
                   <p>
-                    Complex stored procedures, temp tables, joins, aggregations.
-                    Debugged report duplication, incorrect totals, missing
-                    dealer relationships. Worked with ClientRewards, BulkOil
-                    databases.
+                    Built the backend for assigning technicians, managing
+                    relationships and simulating earnings, with the business
+                    rules enforced in the API.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>BulkOil Application</h4>
+                  <h4>CI/CD and Kubernetes</h4>
                   <p>
-                    Supported BulkOil codebase for data validation and
-                    reporting. Investigated dealer/distributor PA code
-                    relationships. Resolved contract-related validation issues.
+                    Standardized Azure DevOps pipelines and gave each developer
+                    an isolated AKS namespace, with rollouts replacing delete
+                    and recreate.
                   </p>
                 </div>
                 <div class="feature-box">
-                  <h4>Spring Boot & JSP</h4>
+                  <h4>Observability and Support</h4>
                   <p>
-                    Worked on legacy Java/JSP applications. Client dashboards,
-                    internal tools, controller logic, XML configuration, cache
-                    handling, support flows.
+                    Set up Prometheus and Grafana, and troubleshoot production
+                    issues from the logs down to the stored procedure.
                   </p>
                 </div>
               </div>
-
-              <h4
-                style="
-                  color: var(--monokai-yellow);
-                  font-weight: 700;
-                  margin-top: 2rem;
-                  margin-bottom: 1rem;
-                  letter-spacing: 0.5px;
-                "
-              >
-                🚀 DEVOPS & INFRASTRUCTURE
-              </h4>
-              <div class="features-showcase">
-                <div class="feature-box">
-                  <h4>Azure DevOps Pipelines</h4>
-                  <p>
-                    Debugged Node/npm versions, NestJS builds, Angular failures.
-                    Handled npm authentication, Nexus downloads, checksum
-                    errors. Deployed across Dev/QA/UAT/Prod environments.
-                  </p>
-                </div>
-                <div class="feature-box">
-                  <h4>Kubernetes/AKS</h4>
-                  <p>
-                    Investigated pod failures, checked logs, environment
-                    variables, config mounts, rollout status. Worked with
-                    namespaces, deployments, services, ingress, secrets. 15+
-                    microservices migrated.
-                  </p>
-                </div>
-                <div class="feature-box">
-                  <h4>Cert-Manager & TLS</h4>
-                  <p>
-                    Handled certificate renewal issues (90-day expiry cycles).
-                    Debugged cert-manager configuration. Planned
-                    reminder/notification processes for certificate tracking.
-                  </p>
-                </div>
-                <div class="feature-box">
-                  <h4>RabbitMQ Messaging</h4>
-                  <p>
-                    Configured vhosts, exchanges, queues, bindings. Debugged
-                    message routing, durable settings, subscriber issues.
-                    Supported RabbitMQ in AKS with RabbitmqCluster CRD.
-                  </p>
-                </div>
-                <div class="feature-box">
-                  <h4>Data Integration & APIs</h4>
-                  <p>
-                    Raw JSON ingestion, FTP/SSIS feeds, API data pipelines.
-                    Planned ADF migration for data loads. Created
-                    source-to-destination field mappings.
-                  </p>
-                </div>
-                <div class="feature-box">
-                  <h4>SAML SSO & Auth</h4>
-                  <p>
-                    Implemented SAML SSO flows with NestJS backend and Angular
-                    frontend. SAML response validation, JWT generation, redirect
-                    handling, identity provider integration.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                style="
-                  background: var(--monokai-dark);
-                  border: 2px solid var(--monokai-yellow);
-                  padding: 1.5rem;
-                  border-radius: 6px;
-                  margin-top: 2rem;
-                  margin-bottom: 1rem;
-                "
-              >
-                <div
-                  style="
-                    display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-                    gap: 1rem;
-                  "
-                >
-                  <div
-                    style="
-                      text-align: center;
-                      background: var(--monokai-light);
-                      padding: 1rem;
-                      border-radius: 6px;
-                      border: 1px solid var(--monokai-yellow);
-                    "
-                  >
-                    <div
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 900;
-                        color: var(--monokai-green);
-                        letter-spacing: 1px;
-                      "
-                    >
-                      15+
-                    </div>
-                    <div
-                      style="
-                        color: var(--monokai-fg);
-                        font-size: 0.85rem;
-                        font-weight: 600;
-                      "
-                    >
-                      Microservices
+              <div class="metrics">
+                <div class="metrics-grid">
+                  <div class="metric">
+                    <div class="metric-value">50+</div>
+                    <div class="metric-label">
+                      Services on the shared tenancy library
                     </div>
                   </div>
-                  <div
-                    style="
-                      text-align: center;
-                      background: var(--monokai-light);
-                      padding: 1rem;
-                      border-radius: 6px;
-                      border: 1px solid var(--monokai-yellow);
-                    "
-                  >
-                    <div
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 900;
-                        color: var(--monokai-green);
-                        letter-spacing: 1px;
-                      "
-                    >
-                      500+
-                    </div>
-                    <div
-                      style="
-                        color: var(--monokai-fg);
-                        font-size: 0.85rem;
-                        font-weight: 600;
-                      "
-                    >
-                      Field Users
+                  <div class="metric">
+                    <div class="metric-value">20 hours</div>
+                    <div class="metric-label">
+                      Manual work replaced each month
                     </div>
                   </div>
-                  <div
-                    style="
-                      text-align: center;
-                      background: var(--monokai-light);
-                      padding: 1rem;
-                      border-radius: 6px;
-                      border: 1px solid var(--monokai-yellow);
-                    "
-                  >
-                    <div
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 900;
-                        color: var(--monokai-green);
-                        letter-spacing: 1px;
-                      "
-                    >
-                      6+
-                    </div>
-                    <div
-                      style="
-                        color: var(--monokai-fg);
-                        font-size: 0.85rem;
-                        font-weight: 600;
-                      "
-                    >
-                      Core Tech
-                    </div>
+                  <div class="metric">
+                    <div class="metric-value">10</div>
+                    <div class="metric-label">API feeds automated</div>
                   </div>
-                  <div
-                    style="
-                      text-align: center;
-                      background: var(--monokai-light);
-                      padding: 1rem;
-                      border-radius: 6px;
-                      border: 1px solid var(--monokai-yellow);
-                    "
-                  >
-                    <div
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 900;
-                        color: var(--monokai-green);
-                        letter-spacing: 1px;
-                      "
-                    >
-                      24/7
-                    </div>
-                    <div
-                      style="
-                        color: var(--monokai-fg);
-                        font-size: 0.85rem;
-                        font-weight: 600;
-                      "
-                    >
-                      Support
+                  <div class="metric">
+                    <div class="metric-value">About 30</div>
+                    <div class="metric-label">
+                      Support tickets resolved a year
                     </div>
                   </div>
                 </div>
               </div>
-
               <div class="project-links">
-                <a
-                  href="#experience"
-                  style="
-                    background: var(--monokai-dark);
-                    border-color: var(--monokai-yellow);
-                    color: var(--monokai-yellow);
-                  "
-                  >👇 SEE FULL EXPERIENCE</a
-                >
+                <a href="#experience">👇 SEE FULL EXPERIENCE</a>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-
     <!-- Experience Timeline -->
     <section class="experience-section" id="experience">
       <div class="container">
@@ -1526,54 +1287,29 @@
               <div class="period">Mar 2024 – Present | Plymouth, MI</div>
               <ul>
                 <li>
-                  Developed and maintained full-stack applications across
-                  backend (NestJS/Spring Boot), frontend (Angular), database
-                  (SQL Server/PostgreSQL), and infrastructure (Kubernetes/AKS)
+                  Built a NestJS REST API integration from Azure Databricks to a
+                  forecasting platform, with retries, idempotency headers and
+                  signed URL uploads for large files
                 </li>
                 <li>
-                  Built and enhanced NestJS microservices for dealer management,
-                  personnel systems, mentor-apprentice assignment, admin tools,
-                  and reporting applications
+                  Replaced a manual SQL export and Excel process that took about
+                  20 hours a month with 10 API feeds, validated T-SQL procedures
+                  and an automated seven sheet report
                 </li>
                 <li>
-                  Supported Mentor-Apprentice Dashboard with personnel feed
-                  APIs, relationship save/delete flows, role-based edit
-                  permissions, and position-based eligibility rules
+                  Wrote a shared NestJS multi tenancy library as sole author and
+                  updated about 70 to 80 percent of 50+ services to use it
                 </li>
                 <li>
-                  Automated HINO Honors program (2025-2026) including raw data
-                  refresh, rule execution, dashboard refresh, Excel staging, and
-                  monthly client reporting
+                  Standardized CI/CD on Azure DevOps and Kubernetes, giving each
+                  developer an isolated AKS namespace
                 </li>
                 <li>
-                  Wrote and debugged complex SQL Server stored procedures, temp
-                  tables, joins, and aggregations for programs like HINO Honors
-                  and BulkOil
+                  Set up Prometheus and Grafana for logs, metrics and traces
                 </li>
                 <li>
-                  Investigated and resolved reporting issues involving duplicate
-                  rows, incorrect totals, missing dealer relationships, and
-                  formula errors
-                </li>
-                <li>
-                  Developed Azure DevOps YAML pipelines for Node.js, NestJS,
-                  Angular, and Java applications with npm builds, Docker image
-                  creation, ACR push, and AKS deployment
-                </li>
-                <li>
-                  Debugged Kubernetes deployments on AKS, including pod logs,
-                  environment configuration, rollout status, ingress setup, and
-                  namespace management
-                </li>
-                <li>
-                  Configured RabbitMQ messaging in AKS with exchanges, queues,
-                  vhosts, and bindings. Debugged subscriber behavior and durable
-                  settings
-                </li>
-                <li>
-                  Implemented SAML SSO flows with NestJS backend callbacks, SAML
-                  response validation, JWT generation, and Angular frontend
-                  redirect handling
+                  Resolve about 30 production support tickets a year for two
+                  client applications
                 </li>
               </ul>
             </div>
@@ -1657,18 +1393,17 @@
           <div class="skill-card">
             <h3>AI/LLM Systems</h3>
             <p>
-              <span class="highlight">Claude API</span>, retrieval-augmented
-              generation (RAG), LangChain / LangGraph, hybrid lexical retrieval
-              (BM25 + token overlap), model routing, chain-of-thought reasoning,
-              evaluation harnesses
+              <span class="highlight">Claude API, LangGraph, MCP</span>, tool
+              calling, multi-agent systems, RAG, embeddings, hybrid search,
+              reranking, guardrails, LLM evals, LangSmith
             </p>
           </div>
           <div class="skill-card">
             <h3>Backend & Frameworks</h3>
             <p>
-              <span class="highlight">TypeScript, NestJS</span>, Java Spring
-              Boot, microservices architecture, RESTful APIs, Type ORM, database
-              design & optimization
+              <span class="highlight">Python, FastAPI, TypeScript, NestJS</span
+              >, Java Spring Boot, microservices architecture, RESTful APIs,
+              TypeORM, database design & optimization
             </p>
           </div>
           <div class="skill-card">
@@ -1682,25 +1417,24 @@
           <div class="skill-card">
             <h3>Production Patterns</h3>
             <p>
-              <span class="highlight">Circuit breaker, retry logic</span>,
-              multi-level caching (exact-match + near-duplicate), distributed
-              systems, service isolation, fault tolerance
+              <span class="highlight">Human approval, retry logic</span>,
+              caching, rate limiting, input validation, multi tenancy,
+              distributed systems, fault tolerance
             </p>
           </div>
           <div class="skill-card">
             <h3>Databases & Data</h3>
             <p>
-              <span class="highlight">PostgreSQL, SQL Server</span>, Type ORM,
-              MongoDB, query optimization, schema design, data migration,
-              complex reporting
+              <span class="highlight">PostgreSQL, pgvector, SQL Server</span>,
+              Redis, TypeORM, MongoDB, query optimization, schema design, data
+              migration, complex reporting
             </p>
           </div>
           <div class="skill-card">
             <h3>Observability & Support</h3>
             <p>
-              Latency tracking (p50, p99), error rate monitoring, cost analysis,
-              cache metrics, production alerting, incident response, root-cause
-              analysis
+              Prometheus, Grafana, LangSmith, logs, metrics and traces,
+              production support, incident response, root-cause analysis
             </p>
           </div>
         </div>
